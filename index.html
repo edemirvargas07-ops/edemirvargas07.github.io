@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bautizo Samir Jaziel</title>
+
+<style>
+body{
+    margin:0;
+    .angel {
+  position: absolute;
+  width: 90px;  
+  opacity: 0.9;
+}
+
+.esquina1 {
+  top: 10px;
+  left: 10px;
+}
+
+.esquina2 {
+  top: 10px;
+  right: 10px;
+}
+
+.esquina3 {
+  bottom: 10px;
+  left: 10px;
+}
+
+.esquina4 {
+  bottom: 10px;
+  right: 10px;
+}
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #87CEEB, #ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Portada */
+#portada{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg, #4682B4, #87CEEB);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+#portada button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#4682B4;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* Tarjeta */
+.card{
+    display:none;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    width:380px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    animation:fadeIn 1.5s ease-in-out;
+}
+
+img{
+    width:180px;
+    border-radius:20px;
+    margin-bottom:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#4682B4;
+    font-size:20px;
+}
+
+p{
+    margin:6px 0;
+}
+
+.countdown{
+    margin-top:15px;
+    font-weight:bold;
+    color:#4682B4;
+}
+
+.button{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.whatsapp{
+    background:#25D366;
+    color:white;
+}
+
+.button:hover{
+    opacity:0.85;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Portada -->
+<div id="portada">
+    <img src="angel.jpeg" class="angel esquina1">
+    <img src="angel.jpeg" class="angel esquina2">
+    <img src="angel.jpeg" class="angel esquina3">
+    <img src="angel.jpeg" class="angel esquina4">
+    <h2>✨ Tienes una invitación especial ✨</h2>
+    <h3>Bautizo de Samir Jaziel</h3>
+    <button onclick="abrirInvitacion()">Abrir Invitación 💌</button>
+</div>
+
+<!-- Invitación -->
+<div class="card" id="invitacion">
+    <img src="samir.jpeg" alt="Samir Jaziel">
+
+    <h1>Bautizo de Samir Jaziel Sosa Barrera</h1>
+
+<p><strong>NOTA:</strong>"por amor fui concebido,con amor existo hoy,y me presento Con cariño el día que por bautismo paso a ser hijo de dios"
+    <p><strong>Fecha:</strong> 28 de Febrero</p>
+    <p><strong>Hora:</strong> 3:00 PM</p>
+    <p><strong>Lugar:</strong> Granjas Familiares del Matamoros</p>
+<p><strong>HORARIO MISA⛪:</strong>12:00PM</p>
+    <div class="countdown" id="contador"></div>
+
+    <div>
+        </a>
+
+
+        </a>
+    </div>
+</div>
+
+<script>
+function abrirInvitacion(){
+    document.getElementById("portada").style.display="none";
+    document.getElementById("invitacion").style.display="block";
+    
+}
+
+/* Cuenta regresiva */
+const fechaEvento = new Date("Feb 28, 2026 15:00:00").getTime();
+
+const x = setInterval(function() {
+  const ahora = new Date().getTime();
+  const distancia = fechaEvento - ahora;
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+  document.getElementById("contador").innerHTML =
+  "⏳ Faltan " + dias + " días " + horas + "h " + minutos + "m " + segundos + "s";
+
+  if (distancia < 0) {
+    clearInterval(x);
+    document.getElementById("contador").innerHTML = "🎉 ¡Hoy es el gran día!";
+}
+}, 1000);
+</script>
+
+</body>
+</html>
